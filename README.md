@@ -108,12 +108,6 @@ my-os/
 | 文件系统   | VFS 层：嵌入式 + FAT16 + semihosting          |
 | 页表       | Sv39，内核 4MB 恒等映射 (RWX)                 |
 
-### Timer ISR 为什么用轮询代替
-
-RISC-V `ecall` 硬件自动清零 `mstatus.MIE`。进入 scheduler 后 MIE=0，Machine-mode timer 中断被屏蔽。xv6 无此问题因为委托到 S-mode 并用 `sstatus.SIE` 独立控制。
-
-当前方案：scheduler idle 时直接轮询 `CLINT_MTIME` 硬件计数器自增 `ticks`。
-
 ---
 
 ## Shell 命令
